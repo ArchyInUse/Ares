@@ -11,7 +11,7 @@ A learning project: a small, production-shaped AWS network and web tier built fr
                     │
         ┌───────────┴───────────┐
    public subnet (AZ a)    public subnet (AZ b)
-        └──── Application Load Balancer ────┘
+        └────      ALB      ────┘
                     │  port 80
         ┌───────────┴───────────┐
    private subnet (AZ a)   private subnet (AZ b)

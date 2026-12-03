@@ -16,11 +16,20 @@ module "security_groups" {
 }
 
 module "compute" {
-  source = "./modules/compute"
-  ec2_sg_id = module.security_groups.ec2_sg_id
+  source          = "./modules/compute"
+  ec2_sg_id       = module.security_groups.ec2_sg_id
   private_subnets = module.network.private_subnets
-  instance_type = var.instance_type
-  environment = var.environment
-  project = var.project
+  instance_type   = var.instance_type
+  environment     = var.environment
+  project         = var.project
 }
 
+module "alb" {
+  source = "./modules/alb"
+  project = var.project
+  public_subnet_ids = module.network.public_subnet_ids
+  alb_sg_id = module.security_groups.alb_sg_id
+  environment = var.environment
+  instance_ids = module.compute.instance_ids
+  vpc_id = module.network.vpc_id
+}

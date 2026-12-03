@@ -13,5 +13,5 @@ output "public_subnet_ids" {
 output "private_subnets" {
   description = "Private Subnets per AZ"
   type        = map(string)
-  value       = {for subnet in aws_subnet.private_subnets : subnet.availability_zone => subnet.id }
+  value       = { for subnet in aws_subnet.private_subnets : subnet.availability_zone => subnet.id }
 }

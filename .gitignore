@@ -1,2 +1,27 @@
 CLAUDE.md
-.terraform*
+
+# Terraform working directory (providers, modules)
+.terraform/
+
+# State: can contain resource details and secrets, never commit
+*.tfstate
+*.tfstate.*
+
+# Saved plans and crash logs
+*.tfplan
+plan.txt
+crash.log
+crash.*.log
+
+# Local overrides
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Credentials / env files
+.env
+.envrc
+
+# macOS
+.DS_Store

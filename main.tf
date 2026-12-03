@@ -25,11 +25,11 @@ module "compute" {
 }
 
 module "alb" {
-  source = "./modules/alb"
-  project = var.project
+  source            = "./modules/alb"
+  project           = var.project
   public_subnet_ids = module.network.public_subnet_ids
-  alb_sg_id = module.security_groups.alb_sg_id
-  environment = var.environment
-  instance_ids = module.compute.instance_ids
-  vpc_id = module.network.vpc_id
+  alb_sg_id         = module.security_groups.alb_sg_id
+  environment       = var.environment
+  instance_ids      = module.compute.instance_ids
+  vpc_id            = module.network.vpc_id
 }

@@ -21,7 +21,7 @@ variable "environment" {
   type = string
 
   validation {
-    condition = contains(["dev", "prod"], var.environment)
+    condition     = contains(["dev", "prod"], var.environment)
     error_message = "Environment must be development or production."
   }
 }
@@ -37,9 +37,9 @@ variable "enable_nat" {
 
 variable "instance_type" {
   type = string
-  
+
   validation {
-    condition = contains(["t2.micro", "t3.micro"], var.instance_type)
+    condition     = contains(["t2.micro", "t3.micro"], var.instance_type)
     error_message = "instance_type must be t2.micro or t3.micro."
   }
 }
